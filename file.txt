@@ -1,0 +1,14 @@
+docker build -t program-6 .
+
+docker tag program-6 Sandarsh18/program-6:latest
+
+docker login -u <dockerhub-username>
+
+docker push <dockerhub-username>/program-6:latest
+
+docker tag program-6 ghcr.io/<github-username>/program-6:latest
+
+echo $GITHUB_PAT | docker login ghcr.io -u <github-username> --password-stdin
+
+docker push ghcr.io/<github-username>/program-6:latest
+
